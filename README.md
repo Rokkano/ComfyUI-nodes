@@ -1,3 +1,7 @@
+[![security: bandit](https://img.shields.io/badge/security-bandit-yellow.svg)](https://github.com/PyCQA/bandit)
+[![license](https://img.shields.io/pypi/l/ruff.svg)](https://github.com/astral-sh/ruff/blob/main/LICENSE)
+
+
 # ComfyUI-nodes
 A small library containing custom ComfyUI nodes.
 
