@@ -1,0 +1,61 @@
+[project]
+name = "comfyui-nodes"
+version = "0.0.1"
+description = "A small library containing custom ComfyUI nodes."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff==0.9.6",
+    "bandit[toml]>=1.8.2,<2",
+    "pyright>=1.1.394,<2",
+    "pre-commit>=4.1.0,<5",
+]
+
+[tool.uv]
+default-groups = "all"
+
+[tool.uv.build-backend]
+module-name = ["src"]
+module-root = ""
+
+
+[tool.ruff]
+# ------------------------ RUFF ----------------------- #
+# See https://docs.astral.sh/ruff/configuration/ for more info
+line-length = 120
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+    "E", # pycodestyle
+    "F", # Pyflakes
+    "I", # Isort
+]
+ignore = [
+    "D100", # Missing docstring in public module
+    "D101", # Missing docstring in public class
+    "D104", # Missing docstring in public package
+    "D105", # Missing docstring in magic method
+    "D107", # Missing docstring in `__init__`
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.bandit]
+# ----------------------- BANDIT ---------------------- #
+# See https://bandit.readthedocs.io/en/1.8.2/config.html for more info
+exclude = [ "tests/" ]
+
+[build-system]
+# -------------------- BUILD SYSTEM ------------------- #
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
