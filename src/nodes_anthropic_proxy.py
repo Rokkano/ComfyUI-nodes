@@ -1,4 +1,5 @@
-"""ComfyUI node: Claude via the Claude Code CLI (subscription), no ComfyUI proxy or API key.
+"""
+ComfyUI node: Claude via the Claude Code CLI (subscription), no ComfyUI proxy or API key.
 
 Variant of nodes_anthropic.py: ClaudeProxyNode inherits from ClaudeNode
  and only overrides what differs (CLI backend instead of the proxy API).
@@ -59,6 +60,7 @@ class ClaudeProxyNode(ClaudeNode):
 
     @classmethod
     def define_schema(cls):
+        """Define schema for ClaudeProxyNode."""
         parent = super().define_schema()
 
         inputs = [i for i in parent.inputs if i.id != "model"]
@@ -107,6 +109,7 @@ class ClaudeProxyNode(ClaudeNode):
         claude_path: str = "claude",
         timeout_s: int = 600,
     ) -> IO.NodeOutput:
+        """Execute the node."""
         validate_string(prompt, strip_whitespace=True, min_length=1)
 
         exe = shutil.which(claude_path or "claude")
@@ -154,10 +157,10 @@ class ClaudeProxyNode(ClaudeNode):
                 stdout, stderr = await asyncio.wait_for(
                     proc.communicate(full_prompt.encode("utf-8")), timeout=timeout_s
                 )
-            except asyncio.TimeoutError:
+            except TimeoutError as exc:
                 proc.kill()
                 await proc.wait()
-                raise TimeoutError(f"Claude code timed out in {timeout_s}s.")
+                raise TimeoutError(f"Claude code timed out in {timeout_s}s.") from exc
 
         out = stdout.decode("utf-8", errors="replace").strip()
         err = stderr.decode("utf-8", errors="replace").strip()
@@ -182,5 +185,6 @@ class ClaudeCodeExtension(ComfyExtension):
         return [ClaudeProxyNode]
 
 
-async def comfy_entrypoint() -> ClaudeCodeExtension:
+async def comfy_entrypoint() -> ClaudeCodeExtension:  # ruff: ignore[unused-async] (ComfyUI awaits this entrypoint)
+    """Comfy entrypoint."""
     return ClaudeCodeExtension()
