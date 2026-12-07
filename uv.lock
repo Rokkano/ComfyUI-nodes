@@ -14,7 +14,7 @@ wheels = [
 [[package]]
 name = "comfyui-nodes"
 version = "0.0.1"
-source = { editable = "." }
+source = { virtual = "." }
 
 [package.dev-dependencies]
 dev = [

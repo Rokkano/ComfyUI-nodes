@@ -23,10 +23,20 @@ indent-width = 4
 
 [tool.ruff.lint]
 select = [
-    "E", # pycodestyle
-    "F", # Pyflakes
-    "I", # Isort
-    "D", # PyDocStyle
+    "ASYNC",    # Flake8 Async
+    "B",        # Flake8 Bugbear
+    "D",        # pydocstyle
+#   "DOC",      # pydoclint
+    "E",        # pycodestyle
+    "F",        # Pyflakes
+    "FAST",     # FastAPI
+    "I",        # Isort
+    "N",        # Pep8 Naming
+    "NPY",      # NumPy
+    "PD",       # Pandas
+    "RUF",      # Ruff
+#   "S",        # Flake8 Bandit
+    "SIM",      # Flake8 Simplify
 ]
 ignore = [
     "D100", # Missing docstring in public module
@@ -34,7 +44,11 @@ ignore = [
     "D104", # Missing docstring in public package
     "D105", # Missing docstring in magic method
     "D107", # Missing docstring in `__init__`
+
+    "D203", # 1 blank line required before class docstring (in favor of D211)
+    "D212", # Multi-line docstring summary should start at the first line (in favor of D213)
 ]
+preview = true
 
 [tool.ruff.format]
 quote-style = "double"
@@ -45,9 +59,4 @@ line-ending = "auto"
 [tool.bandit]
 # ----------------------- BANDIT ---------------------- #
 # See https://bandit.readthedocs.io/en/1.8.2/config.html for more info
-exclude = [ "tests/" ]
-
-[build-system]
-# -------------------- BUILD SYSTEM ------------------- #
-requires = ["uv_build>=0.13.7,<0.14"]
-build-backend = "uv_build"
+exclude_dirs  = [ "tests" ]
