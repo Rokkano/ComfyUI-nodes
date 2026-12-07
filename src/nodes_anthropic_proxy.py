@@ -12,9 +12,6 @@ import shutil
 import tempfile
 
 import numpy as np
-from PIL import Image
-from typing_extensions import override
-
 from comfy_api.latest import IO, ComfyExtension
 from comfy_api_nodes.nodes_anthropic import (
     ANTHROPIC_IMAGE_MAX_PIXELS,
@@ -23,6 +20,8 @@ from comfy_api_nodes.nodes_anthropic import (
     get_number_of_images,
     validate_string,
 )
+from PIL import Image
+from typing_extensions import override
 
 CLAUDE_CODE_MODELS = [
     "opus",
@@ -66,11 +65,19 @@ class ClaudeProxyNode(ClaudeNode):
         inputs.insert(1, IO.Combo.Input("model", options=CLAUDE_CODE_MODELS, default="opus"))
         inputs += [
             IO.String.Input(
-                "claude_path", default="claude", optional=True, advanced=True,
+                "claude_path",
+                default="claude",
+                optional=True,
+                advanced=True,
                 tooltip="Path of claude executable (if not in PATH).",
             ),
             IO.Int.Input(
-                "timeout_s", default=600, min=10, max=3600, optional=True, advanced=True,
+                "timeout_s",
+                default=600,
+                min=10,
+                max=3600,
+                optional=True,
+                advanced=True,
                 tooltip="Timeout in seconds.",
             ),
         ]
